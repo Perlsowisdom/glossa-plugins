@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "plugins": [
+    {
+      "id": "sample-slate",
+      "name": "Sample slate",
+      "kind": "theme",
+      "version": "1.0.0",
+      "author": "Glossa",
+      "licence": "MIT",
+      "description": "A cool grey-blue look with a dark version. A small example for theme authors.",
+      "permissions": [],
+      "url": "https://github.com/Perlsowisdom/glossa-plugins/releases/download/sample-slate-1.0.0/sample-slate-1.0.0.zip",
+      "sha256": "8b091ff976fae2bfb571f08b6079ce91e48139c170f329be92a50fe30d114b05",
+      "size": 943,
+      "minGlossa": "0.7.0"
+    }
+  ]
+}

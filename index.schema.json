@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Perlsowisdom/glossa-plugins/index.schema.json",
+  "title": "The Glossa plugin and theme store index",
+  "description": "index.json lists every plugin and theme in the store. Glossa reads format 1. A change that older Glossa versions cannot read raises format; a new optional field does not.",
+  "type": "object",
+  "required": ["format", "plugins"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": 1 },
+    "plugins": { "type": "array", "maxItems": 2000, "items": { "$ref": "#/$defs/entry" } }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["id", "name", "kind", "version", "author", "licence", "description", "permissions", "url", "sha256", "size", "minGlossa"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "maxLength": 40, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "kind": { "enum": ["connection", "tool", "sync", "theme"] },
+        "version": { "$ref": "#/$defs/semver" },
+        "author": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "licence": { "type": "string", "pattern": "^[A-Za-z0-9.+-]+( (AND|OR|WITH) [A-Za-z0-9.+-]+)*$" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 300, "pattern": "^[^\\r\\n]+$" },
+        "permissions": { "type": "array", "maxItems": 40, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 100 } },
+        "url": { "type": "string", "maxLength": 500, "pattern": "^https://github\\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/releases/download/[^/?#]+/[^/?#]+\\.zip$" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "size": { "type": "integer", "minimum": 1, "maximum": 20971520 },
+        "minGlossa": { "$ref": "#/$defs/semver" }
+      }
+    },
+    "semver": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$" }
+  }
+}

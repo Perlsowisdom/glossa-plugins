@@ -1,0 +1,13 @@
+{
+  "_comment": "Which licences the store lists is the maintainer's decision, kept here and nowhere else. The names are SPDX identifiers of OSI-approved licences; permissive ones come first. A plugin whose licence is not listed is not accepted. An expression such as \"MIT OR Apache-2.0\" is accepted when every name in it is listed.",
+  "licences": [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "Unlicense"
+  ]
+}

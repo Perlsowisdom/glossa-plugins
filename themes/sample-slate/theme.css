@@ -1,0 +1,23 @@
+:root {
+  color-scheme: light;
+  --bg: #eef1f5;
+  --panel: #f7f9fb;
+  --fg: #1d2630;
+  --muted: #566372;
+  --line: #cfd7e0;
+  --accent: #2f5f8f;
+  --accent-fg: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #161c23;
+    --panel: #1d252e;
+    --fg: #e4eaf0;
+    --muted: #9aa8b7;
+    --line: #2f3b47;
+    --accent: #7fb0e0;
+    --accent-fg: #101820;
+  }
+}

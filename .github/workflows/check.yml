@@ -1,0 +1,24 @@
+name: Check the index
+
+# Runs on every pull request. It uses a standard GitHub-hosted runner, nothing that costs money, and no secrets.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The checker's own tests
+        run: node --test test/check.test.mjs
+      - name: Check index.json (schema, licences, permissions, downloads and their SHA-256)
+        run: node scripts/check.mjs
