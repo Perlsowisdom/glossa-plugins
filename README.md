@@ -22,8 +22,11 @@ download to the SHA-256 in the reviewed index, so a file that changes after revi
 
 ## How to submit a plugin or theme
 
-1. Write it and test it in Glossa with Settings → Plugins → "Install from file". The plugin guide is
-   `docs/plugins.md` in the Glossa repository (themes: `docs/themes.md`).
+1. Write it and test it in Glossa with Settings → Plugins → "Install from file". New to plugins? Follow the
+   [tutorial](https://github.com/Perlsowisdom/glossa/blob/main/docs/plugin-tutorial.md). The
+   [reference](https://github.com/Perlsowisdom/glossa/blob/main/docs/plugins.md), the
+   [handbook](https://github.com/Perlsowisdom/glossa/blob/main/docs/plugin-handbook.md) and the
+   [theme guide](https://github.com/Perlsowisdom/glossa/blob/main/docs/themes.md) cover the rest.
 2. Pack it: `node scripts/pack.mjs path/to/your-plugin`. This zips the folder the same way every time and prints the
    SHA-256 and the size.
 3. Put that zip on a release of your own repository (a public GitHub release), so its address looks like
