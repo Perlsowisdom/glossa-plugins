@@ -24,7 +24,10 @@ import { readZip } from "./zip.mjs";
 const root = resolve(dirname(import.meta.filename), "..");
 
 // The permissions Glossa knows (internal/plugin/manifest.go, ParsePerm). net:<host> names one exact host.
-export const FIXED_PERMISSIONS = ["items.read", "items.write", "links", "folder", "folder:sync", "secret", "settings", "sync", "cite", "net:loopback:ask"];
+export const FIXED_PERMISSIONS = [
+  "items.read", "items.write", "links", "folder", "folder:read", "folder:sync", "books.add", "books.file", "text.read",
+  "secret", "settings", "sync", "cite", "reading", "highlights.edit", "net:loopback:ask", "auth:oauth",
+];
 const HOST = /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/;
 const MAX_ZIP = 20 << 20;
 

@@ -7,7 +7,7 @@ import { copyFileSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkIndex } from "../scripts/check.mjs";
+import { knownPermission, checkIndex } from "../scripts/check.mjs";
 import { pack } from "../scripts/pack.mjs";
 
 const root = join(import.meta.dirname, "..");
@@ -62,4 +62,13 @@ test("a missing local download is reported, not fetched", async () => {
   const s = setup();
   const problems = await checkIndex({ ...s, assetsDir: tmpdir() + "/nothing-here" });
   assert.ok(problems.some((p) => /no local copy/.test(p)), problems.join("\n"));
+});
+
+// The list is kept by hand, so hold it to what Glossa's manifest.go accepts (PermItemsRead and the rest).
+test("every permission Glossa knows is accepted", () => {
+  for (const p of ["items.read", "items.write", "links", "folder", "folder:read", "folder:sync", "books.add", "books.file", "text.read",
+    "secret", "settings", "sync", "cite", "reading", "highlights.edit", "net:loopback:ask", "net:loopback:8099", "net:example.com", "auth:oauth"]) {
+    assert.ok(knownPermission(p), p);
+  }
+  assert.ok(!knownPermission("items.delete"));
 });
